@@ -1,6 +1,5 @@
 import { Coluna, TradutorSqlAnsi } from '../comum/fontes';
 import {
-    Comando,
     Criar,
 } from '../comum/fontes/comandos';
 import { Simbolo } from '../comum/fontes/lexador/simbolo';
@@ -51,18 +50,6 @@ export class Tradutor extends TradutorSqlAnsi {
 
         resultado = resultado.slice(0, -2);
         resultado += ')';
-
-        return resultado;
-    }
-
-    traduzir(comandos: Comando[]) {
-        let resultado = '';
-
-        for (const comando of comandos.filter((c) => c)) {
-            resultado += `${this.dicionarioComandos[comando.constructor.name](
-                comando
-            )} \n`;
-        }
 
         return resultado;
     }
